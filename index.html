@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Angel's Coiffure &amp; Esthétique — El Menzah, Ariana</title>
+  <meta name="description" content="Institut de beauté à El Menzah, Ariana. Coiffure, soins du visage, épilation, manucure et maquillage. Ouvert du mardi au dimanche.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'serif'],
+            sans: ['Jost', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --rose-deep:   #7B3F5E;
+      --rose:        #9A5878;
+      --rose-light:  #C891AE;
+      --rose-pale:   #F2D8E6;
+      --champagne:   #C9A86C;
+      --champ-light: #E8D4AC;
+      --ivory:       #FAF6F2;
+      --ivory-2:     #F5EFF7;
+      --charcoal:    #1C1420;
+      --text-mid:    #4A3850;
+      --text-soft:   #6B526F;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--ivory);
+      color: var(--charcoal);
+      overflow-x: hidden;
+      max-width: 100vw;
+    }
+
+    /* ── TYPOGRAPHY ── */
+    .t-display {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 9vw, 6.5rem);
+      font-weight: 300;
+      line-height: 1.03;
+      letter-spacing: -0.02em;
+    }
+    .t-h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.1;
+    }
+    .t-h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.3rem, 3vw, 1.6rem);
+      font-weight: 400;
+      line-height: 1.2;
+    }
+    .t-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    /* ── NAV ── */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      padding: 1.25rem 1.5rem;
+      transition: background 0.45s ease, box-shadow 0.45s ease;
+    }
+    #nav.solid {
+      background: rgba(250,246,242,0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 1px 24px rgba(123,63,94,0.07);
+    }
+    #nav .logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: #fff;
+      text-decoration: none;
+      transition: color 0.35s;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    #nav.solid .logo { color: var(--charcoal); }
+    .nav-link {
+      font-size: 0.68rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.85);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    #nav.solid .nav-link { color: var(--text-mid); }
+    .nav-link:hover { color: var(--champagne) !important; }
+
+    /* ── HAMBURGER ── */
+    #burger {
+      width: 44px; height: 44px;
+      display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 5px;
+      cursor: pointer; background: none; border: none; padding: 8px;
+    }
+    #burger span {
+      display: block; width: 22px; height: 1.5px;
+      background: #fff;
+      transition: transform 0.35s ease, opacity 0.35s ease, background 0.35s;
+      transform-origin: center;
+    }
+    #nav.solid #burger span { background: var(--charcoal); }
+    #burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    #burger.open span:nth-child(2) { opacity: 0; }
+    #burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* ── MOBILE MENU ── */
+    #mmenu {
+      position: fixed; inset: 0; z-index: 190;
+      background: rgba(250,246,242,0.96);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center; gap: 2.25rem;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.38s ease;
+    }
+    #mmenu.open { opacity: 1; pointer-events: all; }
+    .mm-link {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 7vw, 3rem);
+      font-weight: 300;
+      letter-spacing: 0.04em;
+      color: var(--charcoal);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+    .mm-link:hover { color: var(--rose-deep); }
+    .mm-tel {
+      margin-top: 0.5rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 500;
+      color: var(--rose-deep);
+      text-decoration: none;
+      padding: 0.75rem 2rem;
+      border: 1px solid var(--rose-deep);
+      border-radius: 100px;
+      transition: background 0.3s, color 0.3s;
+    }
+    .mm-tel:hover { background: var(--rose-deep); color: #fff; }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative;
+      height: 100svh; min-height: 620px;
+      display: flex; align-items: flex-end;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1600&q=85');
+      background-size: cover; background-position: center 30%;
+      transform: scale(1.08);
+      will-change: transform;
+      transition: transform 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .hero-bg.ready { transform: scale(1.04); }
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        160deg,
+        rgba(123,63,94,0.25) 0%,
+        rgba(28,20,32,0.3) 40%,
+        rgba(28,20,32,0.88) 100%
+      );
+    }
+    .hero-grain {
+      position: absolute; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      opacity: 0.4; pointer-events: none;
+    }
+
+    /* ── SHIMMER CTA (beauty signature micro-interaction) ── */
+    @keyframes shimmer-sweep {
+      0%   { background-position: 200% center; }
+      100% { background-position: -200% center; }
+    }
+    @keyframes glow-pulse {
+      0%,100% { box-shadow: 0 0 18px rgba(201,168,108,0.28), 0 4px 20px rgba(123,63,94,0.35); }
+      50%      { box-shadow: 0 0 38px rgba(201,168,108,0.55), 0 8px 30px rgba(123,63,94,0.5); }
+    }
+    .btn-shimmer {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      padding: 1rem 2.25rem; min-height: 52px;
+      border-radius: 100px;
+      background: linear-gradient(90deg,
+        var(--rose-deep) 0%,
+        var(--champagne) 35%,
+        #D4905E 55%,
+        var(--champagne) 70%,
+        var(--rose-deep) 100%
+      );
+      background-size: 300% auto;
+      animation: shimmer-sweep 4.5s linear infinite, glow-pulse 3s ease-in-out infinite;
+      color: #fff;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.88rem; font-weight: 500;
+      letter-spacing: 0.07em;
+      text-decoration: none; border: none; cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 0.55rem;
+      padding: 1rem 2.25rem; min-height: 52px;
+      border-radius: 100px;
+      border: 1px solid rgba(255,255,255,0.35);
+      color: #fff;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.88rem; font-weight: 400;
+      letter-spacing: 0.07em;
+      text-decoration: none;
+      backdrop-filter: blur(4px);
+      transition: background 0.3s, border-color 0.3s;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.6); }
+
+    /* ── STAR BADGE ── */
+    .star-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 0.4rem 1.1rem; border-radius: 100px;
+    }
+
+    /* ── REVEAL ANIMATIONS ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal-scale {
+      opacity: 0; transform: scale(0.94);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal-scale.in { opacity: 1; transform: scale(1); }
+
+    /* ── PETAL DECO ── */
+    .petal {
+      position: absolute; pointer-events: none;
+      border-radius: 58% 42% 52% 48% / 48% 56% 44% 52%;
+      opacity: 0.065;
+    }
+
+    /* ── SERVICE CARDS ── */
+    .svc-card {
+      background: #fff;
+      border: 1px solid rgba(201,168,108,0.14);
+      border-radius: 22px;
+      padding: 2.25rem 1.75rem 2rem;
+      box-shadow: 0 2px 10px rgba(123,63,94,0.055), 0 8px 28px rgba(123,63,94,0.04);
+      transition: transform 0.38s ease, box-shadow 0.38s ease, border-color 0.38s;
+    }
+    .svc-card:hover {
+      transform: translateY(-7px);
+      box-shadow: 0 10px 28px rgba(123,63,94,0.14), 0 24px 48px rgba(123,63,94,0.07);
+      border-color: rgba(201,168,108,0.3);
+    }
+    .svc-card .rule {
+      width: 2.25rem; height: 1.5px;
+      background: var(--champagne);
+      margin-top: 1.5rem;
+    }
+
+    /* ── GALLERY ── */
+    .g-item {
+      overflow: hidden; border-radius: 18px;
+      display: block;
+    }
+    .g-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.65s cubic-bezier(0.25,0.46,0.45,0.94);
+      display: block;
+    }
+    .g-item:hover img { transform: scale(1.07); }
+
+    /* ── HOURS ── */
+    .hr-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 0.7rem 0;
+      border-bottom: 1px solid rgba(201,168,108,0.12);
+      font-size: 0.9rem;
+    }
+    .hr-row:last-child { border-bottom: none; }
+
+    /* ── MAP ── */
+    .map-wrap {
+      position: relative; border-radius: 22px; overflow: hidden;
+    }
+    .map-wrap iframe {
+      display: block; width: 100%; height: 360px;
+      filter: grayscale(1) contrast(1.08) brightness(0.9);
+      border: 0;
+    }
+    .map-tint {
+      position: absolute; inset: 0;
+      background: rgba(123,63,94,0.07);
+      pointer-events: none;
+    }
+
+    /* ── FLOATING CTA ── */
+    #fcta {
+      position: fixed; bottom: 24px; right: 20px; z-index: 180;
+      display: flex; flex-direction: column; gap: 11px;
+      opacity: 0; transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+    #fcta.show { opacity: 1; transform: translateY(0); pointer-events: all; }
+    .fc-btn {
+      display: flex; align-items: center; gap: 9px;
+      padding: 11px 18px; min-height: 48px;
+      border-radius: 100px;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.85rem; font-weight: 500;
+      letter-spacing: 0.03em;
+      text-decoration: none; color: #fff;
+      box-shadow: 0 4px 22px rgba(0,0,0,0.22);
+      white-space: nowrap;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .fc-btn:hover { transform: translateY(-3px); box-shadow: 0 8px 30px rgba(0,0,0,0.28); }
+    .fc-call { background: var(--rose-deep); }
+    .fc-wa   { background: #1EA952; }
+
+    /* ── COUNT STAT ── */
+    .count-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 7vw, 4rem);
+      font-weight: 300;
+      color: var(--rose-deep);
+      line-height: 1;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--ivory); }
+    ::-webkit-scrollbar-thumb { background: var(--rose-light); border-radius: 2px; }
+  </style>
+</head>
+
+<body>
+
+<!-- ═══════════════ NAV ═══════════════ -->
+<nav id="nav" role="navigation" aria-label="Navigation principale">
+  <div style="max-width:1200px; margin:0 auto; display:flex; align-items:center; justify-content:space-between;">
+
+    <a href="#" class="logo" aria-label="Angel's Coiffure & Esthétique — accueil">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+        <circle cx="13" cy="13" r="12" stroke="currentColor" stroke-width="0.8" opacity="0.5"/>
+        <path d="M13 4 C9 6 7 9.5 8.5 13 C10 16.5 13.5 17.5 16 16 C18.5 14.5 19 11.5 17 9 C15.5 7 13.5 4 13 4Z" fill="currentColor" opacity="0.18"/>
+        <path d="M9.5 14.5 C11 17 14 17.5 16.5 16" stroke="#C9A86C" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      Angel's
+    </a>
+
+    <!-- Desktop links -->
+    <div class="hidden md:flex items-center gap-8">
+      <a href="#about"    class="nav-link">À propos</a>
+      <a href="#services" class="nav-link">Services</a>
+      <a href="#gallery"  class="nav-link">Galerie</a>
+      <a href="#contact"  class="nav-link">Contact</a>
+      <a href="tel:+21671233544" class="btn-shimmer" style="font-size:0.72rem; padding:0.55rem 1.4rem; min-height:auto; letter-spacing:0.12em;">Réserver</a>
+    </div>
+
+    <button id="burger" class="md:hidden" aria-label="Ouvrir le menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════════ MOBILE MENU ═══════════════ -->
+<div id="mmenu" role="dialog" aria-label="Menu de navigation" aria-hidden="true">
+  <a href="#about"    class="mm-link">À propos</a>
+  <a href="#services" class="mm-link">Services</a>
+  <a href="#gallery"  class="mm-link">Galerie</a>
+  <a href="#contact"  class="mm-link">Contact</a>
+  <a href="tel:+21671233544" class="mm-tel">📞 +216 71 233 544</a>
+</div>
+
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section id="hero" aria-label="Bienvenue chez Angel's Coiffure &amp; Esthétique">
+  <div class="hero-bg" id="heroBg" role="img" aria-label="Salon de coiffure et esthétique"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-grain" aria-hidden="true"></div>
+
+  <!-- Petal shape -->
+  <div class="petal" style="width:420px;height:420px;background:var(--rose);top:5%;right:-140px;" aria-hidden="true"></div>
+
+  <div style="position:relative;z-index:10;width:100%;max-width:1200px;margin:0 auto;padding:0 1.5rem 5rem;">
+
+    <!-- Badge -->
+    <div class="star-badge reveal" style="margin-bottom:1.1rem; width:fit-content;">
+      <span style="color:#F4C16A; font-size:0.95rem;" aria-label="4 étoiles sur 5">★★★★☆</span>
+      <span style="font-family:'Jost',sans-serif; font-size:0.78rem; color:rgba(255,255,255,0.88); font-weight:300; letter-spacing:0.05em;">4.0 · 27 avis Google</span>
+    </div>
+
+    <p class="t-label reveal" style="color:rgba(201,168,108,0.88); margin-bottom:0.7rem; transition-delay:0.08s;">Institut de beauté · El Menzah, Ariana</p>
+
+    <h1 class="t-display reveal" style="color:#fff; margin-bottom:1.1rem; transition-delay:0.18s;">
+      Angel's<br><em style="font-weight:300;">Coiffure</em><br>&amp; Esthétique
+    </h1>
+
+    <p class="reveal" style="font-size:clamp(0.95rem,2.2vw,1.1rem); color:rgba(255,255,255,0.72); font-weight:300; letter-spacing:0.035em; max-width:28rem; margin-bottom:2.25rem; line-height:1.65; transition-delay:0.3s;">
+      Révélez votre beauté dans un écrin de douceur — coiffure, soins et bien-être par des mains passionnées.
+    </p>
+
+    <div class="flex flex-wrap gap-4 reveal" style="transition-delay:0.42s;">
+      <a href="tel:+21671233544" class="btn-shimmer">Prendre rendez-vous</a>
+      <a href="#services" class="btn-ghost">Nos prestations</a>
+    </div>
+  </div>
+</section>
+
+<!-- Wave: hero → about -->
+<div style="background:linear-gradient(to bottom,rgba(28,20,32,0.88),rgba(28,20,32,0)); position:relative; margin-top:-1px; line-height:0;">
+  <svg viewBox="0 0 1440 90" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="display:block;width:100%;height:90px;">
+    <path d="M0,90 L0,35 C200,5 400,85 600,55 C800,25 1000,75 1200,48 C1320,32 1400,60 1440,50 L1440,90 Z" fill="var(--ivory)"/>
+  </svg>
+</div>
+
+
+<!-- ═══════════════ ABOUT ═══════════════ -->
+<section id="about" style="background:var(--ivory); padding:3rem 1.5rem 6rem; position:relative; overflow:hidden;">
+  <div class="petal" style="width:550px;height:550px;background:var(--rose-pale);top:-180px;left:-230px;" aria-hidden="true"></div>
+  <div class="petal" style="width:300px;height:300px;background:var(--champagne);bottom:-100px;right:-100px;" aria-hidden="true"></div>
+
+  <div style="max-width:1200px;margin:0 auto;position:relative;">
+    <div class="grid md:grid-cols-2 gap-12 lg:gap-20 items-center">
+
+      <!-- TEXT -->
+      <div>
+        <p class="t-label reveal" style="color:var(--champagne); margin-bottom:0.85rem;">Notre histoire</p>
+        <h2 class="t-h2 reveal" style="color:var(--charcoal); margin-bottom:1.5rem; transition-delay:0.1s;">
+          Un espace dédié à<br><em style="color:var(--rose-deep);">votre beauté</em>
+        </h2>
+        <p class="reveal" style="font-size:1.04rem; line-height:1.78; color:var(--text-mid); margin-bottom:1.25rem; font-weight:300; transition-delay:0.2s;">
+          Niché au cœur d'El Menzah à Ariana, Angel's Coiffure &amp; Esthétique est votre sanctuaire de beauté — un lieu où talent artisanal et soin personnalisé se conjuguent pour magnifier chaque cliente.
+        </p>
+        <p class="reveal" style="font-size:1.04rem; line-height:1.78; color:var(--text-mid); margin-bottom:2.25rem; font-weight:300; transition-delay:0.28s;">
+          De la coiffure créative aux soins esthétiques les plus raffinés, notre équipe vous accueille dans un écrin de douceur, du mardi au dimanche.
+        </p>
+
+        <!-- Stats -->
+        <div class="reveal flex gap-8 items-start" style="transition-delay:0.38s;">
+          <div>
+            <div class="count-val" data-target="27">0</div>
+            <p class="t-label" style="color:var(--champagne); margin-top:0.3rem;">Avis clients</p>
+          </div>
+          <div style="width:1px; background:var(--champ-light); align-self:stretch;"></div>
+          <div>
+            <div class="count-val" style="display:flex;align-items:baseline;gap:0.2rem;">
+              <span data-target-float="4.0">4.0</span>
+              <span style="font-size:1.6rem; color:var(--champagne);">★</span>
+            </div>
+            <p class="t-label" style="color:var(--champagne); margin-top:0.3rem;">Note Google</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- IMAGE -->
+      <div class="reveal-scale" style="transition-delay:0.2s;">
+        <div style="position:relative;">
+          <div style="border-radius:24px 8px 24px 8px; overflow:hidden; aspect-ratio:4/5;">
+            <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=800&q=82"
+                 alt="Coiffeuse experte au travail dans un salon élégant"
+                 loading="lazy"
+                 style="width:100%;height:100%;object-fit:cover; display:block;">
+          </div>
+          <!-- Floating info card -->
+          <div style="position:absolute; bottom:-1.5rem; left:-1.25rem;
+               background:#fff; border-radius:18px; padding:1.1rem 1.5rem;
+               box-shadow:0 10px 36px rgba(123,63,94,0.14); border:1px solid rgba(201,168,108,0.16);">
+            <p style="font-family:'Cormorant Garamond',serif; font-size:1.25rem; color:var(--charcoal); font-weight:400; white-space:nowrap;">Ouvert 6j/7</p>
+            <p class="t-label" style="color:var(--champagne); margin-top:0.2rem;">09h00 – 20h00</p>
+          </div>
+          <!-- Champagne dot deco -->
+          <div style="position:absolute; top:-1rem; right:-1rem; width:60px;height:60px;
+               background:var(--rose-pale); border-radius:50%; display:flex;align-items:center;justify-content:center;
+               font-size:1.4rem;" aria-hidden="true">✦</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wave: about → services -->
+<div style="background:var(--ivory); line-height:0; margin-bottom:-2px;">
+  <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="display:block;width:100%;height:80px;">
+    <path d="M0,0 C360,80 1080,0 1440,55 L1440,80 L0,80 Z" fill="var(--ivory-2)"/>
+  </svg>
+</div>
+
+
+<!-- ═══════════════ SERVICES ═══════════════ -->
+<section id="services" style="background:var(--ivory-2); padding:2rem 1.5rem 6rem; position:relative; overflow:hidden;">
+  <div class="petal" style="width:400px;height:400px;background:var(--rose);top:-120px;right:-160px;" aria-hidden="true"></div>
+
+  <div style="max-width:1200px;margin:0 auto;position:relative;">
+    <div class="text-center reveal" style="margin-bottom:3rem;">
+      <p class="t-label" style="color:var(--champagne); margin-bottom:0.75rem;">Ce que nous proposons</p>
+      <h2 class="t-h2" style="color:var(--charcoal);">Nos <em style="color:var(--rose-deep);">Prestations</em></h2>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <div class="svc-card reveal" style="transition-delay:0.05s;">
+        <div style="font-size:2.2rem; margin-bottom:1.1rem;" role="img" aria-label="Ciseaux">✂️</div>
+        <h3 class="t-h3" style="color:var(--charcoal); margin-bottom:0.55rem;">Coiffure &amp; Coupe</h3>
+        <p style="font-size:0.88rem; line-height:1.7; color:var(--text-soft); font-weight:300;">Coupes tendance, brushings soyeux et soins capillaires adaptés à chaque type de cheveux.</p>
+        <div class="rule"></div>
+      </div>
+
+      <div class="svc-card reveal" style="transition-delay:0.1s;">
+        <div style="font-size:2.2rem; margin-bottom:1.1rem;" role="img" aria-label="Palette">🎨</div>
+        <h3 class="t-h3" style="color:var(--charcoal); margin-bottom:0.55rem;">Coloration &amp; Mèches</h3>
+        <p style="font-size:0.88rem; line-height:1.7; color:var(--text-soft); font-weight:300;">Balayage naturel, ombré, couleur pleine et décoloration par des mains expertes.</p>
+        <div class="rule"></div>
+      </div>
+
+      <div class="svc-card reveal" style="transition-delay:0.15s;">
+        <div style="font-size:2.2rem; margin-bottom:1.1rem;" role="img" aria-label="Fleur">🌸</div>
+        <h3 class="t-h3" style="color:var(--charcoal); margin-bottom:0.55rem;">Soins du Visage</h3>
+        <p style="font-size:0.88rem; line-height:1.7; color:var(--text-soft); font-weight:300;">Nettoyage en profondeur, hydratation intensive et soins anti-âge pour un éclat lumineux.</p>
+        <div class="rule"></div>
+      </div>
+
+      <div class="svc-card reveal" style="transition-delay:0.2s;">
+        <div style="font-size:2.2rem; margin-bottom:1.1rem;" role="img" aria-label="Diamant">💎</div>
+        <h3 class="t-h3" style="color:var(--charcoal); margin-bottom:0.55rem;">Manucure &amp; Pédicure</h3>
+        <p style="font-size:0.88rem; line-height:1.7; color:var(--text-soft); font-weight:300;">Pose gel, vernis semi-permanent, nail art et modelage pour des mains et pieds sublimés.</p>
+        <div class="rule"></div>
+      </div>
+
+      <div class="svc-card reveal" style="transition-delay:0.25s;">
+        <div style="font-size:2.2rem; margin-bottom:1.1rem;" role="img" aria-label="Lune">🌙</div>
+        <h3 class="t-h3" style="color:var(--charcoal); margin-bottom:0.55rem;">Épilation &amp; Cire</h3>
+        <p style="font-size:0.88rem; line-height:1.7; color:var(--text-soft); font-weight:300;">Corps entier, visage et technique orientale au fil — précision et douceur garanties.</p>
+        <div class="rule"></div>
+      </div>
+
+      <div class="svc-card reveal" style="transition-delay:0.3s;">
+        <div style="font-size:2.2rem; margin-bottom:1.1rem;" role="img" aria-label="Étoiles">✨</div>
+        <h3 class="t-h3" style="color:var(--charcoal); margin-bottom:0.55rem;">Maquillage</h3>
+        <p style="font-size:0.88rem; line-height:1.7; color:var(--text-soft); font-weight:300;">Maquillage de mariée, événements spéciaux ou quotidien — pour rayonner en toute circonstance.</p>
+        <div class="rule"></div>
+      </div>
+    </div>
+
+    <div class="text-center reveal" style="margin-top:3rem;">
+      <a href="tel:+21671233544" class="btn-shimmer" style="text-transform:uppercase; letter-spacing:0.1em; font-size:0.82rem;">
+        Réserver ma séance
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Wave: services → gallery -->
+<div style="background:var(--ivory-2); line-height:0; margin-bottom:-2px;">
+  <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="display:block;width:100%;height:80px;">
+    <path d="M0,80 C280,10 700,80 1000,35 C1150,12 1320,60 1440,30 L1440,80 Z" fill="var(--charcoal)"/>
+  </svg>
+</div>
+
+
+<!-- ═══════════════ GALLERY ═══════════════ -->
+<section id="gallery" style="background:var(--charcoal); padding:4rem 1.5rem 5rem;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="text-center reveal" style="margin-bottom:2.5rem;">
+      <p class="t-label" style="color:var(--champagne); margin-bottom:0.75rem;">L'art de la beauté</p>
+      <h2 class="t-h2" style="color:#fff;">Notre <em style="color:var(--rose-light);">Galerie</em></h2>
+    </div>
+
+    <!-- Masonry grid -->
+    <div style="display:grid; grid-template-columns:1fr 1fr; grid-template-rows:auto; gap:0.875rem;">
+
+      <!-- Tall left -->
+      <div class="g-item reveal" style="grid-row:span 2; aspect-ratio:2/3; transition-delay:0.05s;">
+        <img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=900&q=82"
+             alt="Intérieur élégant du salon Angel's Coiffure" loading="lazy">
+      </div>
+
+      <!-- Top right -->
+      <div class="g-item reveal" style="aspect-ratio:1/1; transition-delay:0.12s;">
+        <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?w=600&q=82"
+             alt="Maquillage professionnel" loading="lazy">
+      </div>
+
+      <!-- Bottom right -->
+      <div class="g-item reveal" style="aspect-ratio:1/1; transition-delay:0.2s;">
+        <img src="https://images.unsplash.com/photo-1519014816548-bf5fe059798b?w=600&q=82"
+             alt="Coloration et soins capillaires" loading="lazy">
+      </div>
+    </div>
+
+    <!-- Second row — hidden on smallest mobile, shown at sm -->
+    <div class="hidden sm:grid" style="grid-template-columns:1fr 1fr 1fr; gap:0.875rem; margin-top:0.875rem;">
+      <div class="g-item reveal" style="aspect-ratio:4/3; transition-delay:0.1s;">
+        <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=600&q=82"
+             alt="Coiffure et mise en forme" loading="lazy">
+      </div>
+      <div class="g-item reveal" style="aspect-ratio:4/3; transition-delay:0.18s;">
+        <img src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?w=600&q=82"
+             alt="Soins des ongles manucure" loading="lazy">
+      </div>
+      <div class="g-item reveal" style="aspect-ratio:4/3; transition-delay:0.26s;">
+        <img src="https://images.unsplash.com/photo-1457972729786-0411a3b2b626?w=600&q=82"
+             alt="Espace salon raffiné" loading="lazy">
+      </div>
+    </div>
+
+    <!-- Bottom wide on mobile -->
+    <div class="sm:hidden" style="margin-top:0.875rem;">
+      <div class="g-item reveal" style="aspect-ratio:16/7;">
+        <img src="https://images.unsplash.com/photo-1457972729786-0411a3b2b626?w=900&q=82"
+             alt="Espace salon raffiné" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wave: gallery → contact -->
+<div style="background:var(--charcoal); line-height:0; margin-bottom:-2px;">
+  <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="display:block;width:100%;height:80px;">
+    <path d="M0,0 C400,80 1000,0 1440,50 L1440,80 L0,80 Z" fill="#fff"/>
+  </svg>
+</div>
+
+
+<!-- ═══════════════ CONTACT ═══════════════ -->
+<section id="contact" style="background:#fff; padding:3rem 1.5rem 6rem; position:relative; overflow:hidden;">
+  <div class="petal" style="width:380px;height:380px;background:var(--rose-pale);bottom:-120px;left:-150px;" aria-hidden="true"></div>
+
+  <div style="max-width:1200px;margin:0 auto;position:relative;">
+    <div class="text-center reveal" style="margin-bottom:3rem;">
+      <p class="t-label" style="color:var(--champagne); margin-bottom:0.75rem;">Nous trouver</p>
+      <h2 class="t-h2" style="color:var(--charcoal);">Prenez <em style="color:var(--rose-deep);">Rendez-vous</em></h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-12 items-start">
+
+      <!-- Info -->
+      <div>
+        <!-- Address -->
+        <div class="reveal" style="margin-bottom:2.5rem;">
+          <p class="t-label" style="color:var(--champagne); margin-bottom:0.65rem;">Adresse</p>
+          <a href="https://www.google.com/maps/place/?q=place_id:ChIJa7M-aq80_RIRIkNJh30dRGo"
+             target="_blank" rel="noopener noreferrer"
+             style="font-size:1.02rem; line-height:1.75; color:var(--charcoal); text-decoration:none; display:block; font-weight:300;">
+            6 Avenue de la liberté<br>
+            El Menzah 5, Ariana<br>
+            2091, Tunisie
+          </a>
+        </div>
+
+        <!-- Phone -->
+        <div class="reveal" style="margin-bottom:2.5rem; transition-delay:0.1s;">
+          <p class="t-label" style="color:var(--champagne); margin-bottom:0.65rem;">Téléphone</p>
+          <a href="tel:+21671233544"
+             style="font-family:'Cormorant Garamond',serif; font-size:1.5rem; color:var(--rose-deep); text-decoration:none; font-weight:400; letter-spacing:0.02em;">
+            +216 71 233 544
+          </a>
+        </div>
+
+        <!-- Hours -->
+        <div class="reveal" style="transition-delay:0.2s;">
+          <p class="t-label" style="color:var(--champagne); margin-bottom:0.65rem;">Horaires</p>
+          <div>
+            <div class="hr-row">
+              <span style="font-weight:500; color:var(--charcoal);">Mardi – Vendredi</span>
+              <span style="color:var(--text-soft); font-weight:300;">09:00 – 20:00</span>
+            </div>
+            <div class="hr-row">
+              <span style="font-weight:500; color:var(--charcoal);">Samedi</span>
+              <span style="color:var(--text-soft); font-weight:300;">09:00 – 20:00</span>
+            </div>
+            <div class="hr-row">
+              <span style="font-weight:500; color:var(--charcoal);">Dimanche</span>
+              <span style="color:var(--text-soft); font-weight:300;">10:00 – 20:00</span>
+            </div>
+            <div class="hr-row">
+              <span style="font-weight:500; color:var(--charcoal);">Lundi</span>
+              <span style="color:#C0392B; font-weight:500;">Fermé</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map -->
+      <div class="map-wrap reveal" style="transition-delay:0.15s;">
+        <iframe
+          src="https://maps.google.com/maps?q=El+Menzah+5%2C+6+Avenue+de+la+libert%C3%A9%2C+Ariana%2C+Tunisie&output=embed&hl=fr"
+          title="Localisation Angel's Coiffure &amp; Esthétique — El Menzah, Ariana"
+          allowfullscreen
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="map-tint"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Wave: contact → footer -->
+<div style="background:#fff; line-height:0; margin-bottom:-2px;">
+  <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" style="display:block;width:100%;height:60px;">
+    <path d="M0,0 C480,60 960,0 1440,40 L1440,60 L0,60 Z" fill="var(--charcoal)"/>
+  </svg>
+</div>
+
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer style="background:var(--charcoal); padding:3.5rem 1.5rem 2rem;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div class="text-center" style="margin-bottom:2rem;">
+
+      <!-- Logo mark -->
+      <div style="display:flex;align-items:center;justify-content:center;gap:0.75rem;margin-bottom:0.85rem;">
+        <svg width="30" height="30" viewBox="0 0 26 26" fill="none" aria-hidden="true">
+          <circle cx="13" cy="13" r="12" stroke="#C9A86C" stroke-width="0.8" opacity="0.6"/>
+          <path d="M13 4 C9 6 7 9.5 8.5 13 C10 16.5 13.5 17.5 16 16 C18.5 14.5 19 11.5 17 9 C15.5 7 13.5 4 13 4Z" fill="#C9A86C" opacity="0.22"/>
+          <path d="M9.5 14.5 C11 17 14 17.5 16.5 16" stroke="#C9A86C" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        <h3 style="font-family:'Cormorant Garamond',serif; font-size:clamp(1.4rem,4vw,1.9rem); font-weight:300; color:#fff; letter-spacing:0.06em;">
+          Angel's Coiffure &amp; Esthétique
+        </h3>
+      </div>
+      <p class="t-label" style="color:rgba(201,168,108,0.65);">Beauté · Bien-être · El Menzah, Ariana</p>
+    </div>
+
+    <!-- Socials -->
+    <div style="display:flex;justify-content:center;gap:1.25rem;margin-bottom:2.5rem;">
+      <a href="#" aria-label="Page Facebook" style="width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.4);text-decoration:none;transition:border-color 0.3s,color 0.3s;" onmouseover="this.style.borderColor='rgba(201,168,108,0.5)';this.style.color='rgba(201,168,108,0.8)';" onmouseout="this.style.borderColor='rgba(255,255,255,0.12)';this.style.color='rgba(255,255,255,0.4)';">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+      </a>
+      <a href="#" aria-label="Profil Instagram" style="width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.4);text-decoration:none;transition:border-color 0.3s,color 0.3s;" onmouseover="this.style.borderColor='rgba(201,168,108,0.5)';this.style.color='rgba(201,168,108,0.8)';" onmouseout="this.style.borderColor='rgba(255,255,255,0.12)';this.style.color='rgba(255,255,255,0.4)';">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      </a>
+      <a href="https://wa.me/21671233544" aria-label="Contacter via WhatsApp" style="width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,0.12);display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,0.4);text-decoration:none;transition:border-color 0.3s,color 0.3s;" onmouseover="this.style.borderColor='rgba(37,211,102,0.5)';this.style.color='rgba(37,211,102,0.8)';" onmouseout="this.style.borderColor='rgba(255,255,255,0.12)';this.style.color='rgba(255,255,255,0.4)';">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.112 1.527 5.836L0 24l6.337-1.508A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.924 0-3.727-.502-5.289-1.378l-.379-.225-3.763.895.953-3.67-.247-.393A9.973 9.973 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      </a>
+    </div>
+
+    <div style="border-top:1px solid rgba(255,255,255,0.06); padding-top:1.5rem; text-align:center;">
+      <p style="font-size:0.72rem; color:rgba(255,255,255,0.25); letter-spacing:0.06em;">
+        © 2024 Angel's Coiffure &amp; Esthétique · El Menzah 5, Ariana, Tunisie
+      </p>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══════════════ FLOATING CTA ═══════════════ -->
+<div id="fcta" role="complementary" aria-label="Nous contacter">
+  <a href="https://wa.me/21671233544" class="fc-btn fc-wa" aria-label="Envoyer un message WhatsApp">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.123.555 4.112 1.527 5.836L0 24l6.337-1.508A11.95 11.95 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.924 0-3.727-.502-5.289-1.378l-.379-.225-3.763.895.953-3.67-.247-.393A9.973 9.973 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+    WhatsApp
+  </a>
+  <a href="tel:+21671233544" class="fc-btn fc-call" aria-label="Appeler le salon">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.63A2 2 0 012 0h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 14.92z"/></svg>
+    Appeler
+  </a>
+</div>
+
+
+<!-- ═══════════════ SCRIPTS ═══════════════ -->
+<script>
+(function() {
+  'use strict';
+
+  /* ── NAV SCROLL ── */
+  var nav = document.getElementById('nav');
+  var logo = nav.querySelector('.logo');
+  var navLinks = nav.querySelectorAll('.nav-link');
+
+  function onScroll() {
+    if (window.scrollY > 55) {
+      nav.classList.add('solid');
+    } else {
+      nav.classList.remove('solid');
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* ── HAMBURGER ── */
+  var burger = document.getElementById('burger');
+  var mmenu  = document.getElementById('mmenu');
+
+  function setMenu(open) {
+    burger.classList.toggle('open', open);
+    mmenu.classList.toggle('open', open);
+    mmenu.setAttribute('aria-hidden', String(!open));
+    burger.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+  }
+
+  burger.addEventListener('click', function() {
+    setMenu(!burger.classList.contains('open'));
+  });
+
+  mmenu.querySelectorAll('a').forEach(function(a) {
+    a.addEventListener('click', function() { setMenu(false); });
+  });
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && mmenu.classList.contains('open')) setMenu(false);
+  });
+
+  /* ── HERO BG REVEAL + PARALLAX ── */
+  var heroBg = document.getElementById('heroBg');
+  var img = new Image();
+  img.onload = function() { heroBg.classList.add('ready'); };
+  img.src = 'https://images.unsplash.com/photo-1560066984-138dadb4c035?w=1600&q=85';
+
+  var heroEl = document.getElementById('hero');
+  var heroH = heroEl.offsetHeight;
+
+  window.addEventListener('scroll', function() {
+    var y = window.scrollY;
+    if (y < heroH * 1.4) {
+      heroBg.style.transform = 'scale(1.06) translateY(' + (y * 0.22) + 'px)';
+    }
+  }, { passive: true });
+
+  /* ── INTERSECTION OBSERVER — REVEALS ── */
+  var io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -35px 0px' });
+
+  document.querySelectorAll('.reveal, .reveal-scale').forEach(function(el) {
+    io.observe(el);
+  });
+
+  /* Hero reveals on load */
+  setTimeout(function() {
+    var heroRevs = document.querySelectorAll('#hero .reveal');
+    heroRevs.forEach(function(el, i) {
+      setTimeout(function() { el.classList.add('in'); }, 150 + i * 130);
+    });
+  }, 100);
+
+  /* ── FLOATING CTA ── */
+  var fcta = document.getElementById('fcta');
+  var heroObs = new IntersectionObserver(function(entries) {
+    if (!entries[0].isIntersecting) {
+      fcta.classList.add('show');
+    } else {
+      fcta.classList.remove('show');
+    }
+  }, { threshold: 0.05 });
+  heroObs.observe(heroEl);
+
+  /* ── COUNT-UP ── */
+  var countEls = document.querySelectorAll('[data-target]');
+  var countObs = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (!e.isIntersecting) return;
+      var el = e.target;
+      var target = parseInt(el.getAttribute('data-target'), 10);
+      var start = 0;
+      var dur = 1400;
+      var step = target / (dur / 16);
+      var raf = setInterval(function() {
+        start = Math.min(start + step, target);
+        el.textContent = Math.floor(start);
+        if (start >= target) clearInterval(raf);
+      }, 16);
+      countObs.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+
+  countEls.forEach(function(el) { countObs.observe(el); });
+
+})();
+</script>
+</body>
+</html>
